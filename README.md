@@ -1,115 +1,139 @@
-# calendar
+<p align="center">
+  <img src="docs/hero.png" alt="Tablet calendar on a tablet in landscape and on a phone in dark mode, with two home-screen widgets" width="100%">
+</p>
 
-A calendar widget for tablets that changes its layout to fit whatever space it gets: a full screen in landscape or portrait, a phone, or a small tile embedded in a dashboard.
+<h1 align="center">Tablet calendar</h1>
 
-It's plain HTML, CSS and JavaScript, with no build step and no dependencies. It works offline once installed, and it follows the device's language and its light or dark mode.
+<p align="center">
+  One calendar that fits any screen: a tear-off date tile, a week strip, a month card,<br>
+  a portrait planner or a landscape wall calendar. Same app, chosen by the space it gets.
+</p>
 
-## Layouts
+<p align="center">
+  <a href="https://github.com/strongded90x/calendar/releases/latest/download/calendar.apk"><img alt="Download the APK" src="https://img.shields.io/badge/Download-APK-e5412d?style=for-the-badge&logo=android&logoColor=white"></a>
+  &nbsp;
+  <a href="https://strongded90x.github.io/calendar/"><img alt="Open the web app" src="https://img.shields.io/badge/Open-web%20app-17171a?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+</p>
 
-The widget measures its own box (not the screen), so it adapts the same way whether it fills the tablet or sits in a small iframe.
+<p align="center">
+  <a href="https://github.com/strongded90x/calendar/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/strongded90x/calendar?color=e5412d&label=release"></a>
+  <img alt="Android 6 and later" src="https://img.shields.io/badge/Android-6%2B-3ddc84?logo=android&logoColor=white">
+  <img alt="Installable web app" src="https://img.shields.io/badge/PWA-offline-5a0fc8">
+  <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-17171a">
+</p>
 
-| Layout | When | What it shows |
+<p align="center"><b>English</b> · <a href="README.ru.md">Русский</a></p>
+
+---
+
+## Highlights
+
+- **Adapts to its own box, not the screen.** The same page becomes a tile, a strip, a card, a portrait planner or a landscape wall calendar, so it works full screen, beside other apps or embedded at any size.
+- **Android app with a home-screen widget** that resizes the same way, plus your device's calendars, Google accounts included.
+- **Made for touch.** Swipe between months, tap a day for its agenda, press and hold to add an event, and every target is at least 44 px.
+- **Repeating, all-day and multi-day events,** seven colours, notes, undo, and `.ics` import and export.
+- **Speaks your language.** Month and weekday names, week start, weekends and the 12/24-hour clock follow the device. The interface is in English, Russian and Uzbek.
+- **Wall calendar mode:** keep the screen awake, go full screen, and the date rolls over at midnight by itself.
+- **Light and dark, offline, private.** There's no account, no server and no tracking.
+
+## One calendar, five shapes
+
+<p align="center">
+  <img src="docs/layouts.png" alt="The calendar at five sizes: tile, week strip, month card, portrait and landscape" width="100%">
+</p>
+
+| Shape | When | What you see |
 | --- | --- | --- |
-| **split** | landscape, at least 640 px wide | red date tile with clock and next event, the selected day's agenda and what's coming up on the left; month grid with event chips on the right |
-| **stack** | portrait tablets and phones | date band across the top, month grid, then agenda and "coming up" side by side when there's room |
-| **card** | medium squares, up to about 640 × 680 | month grid with coloured dots; tap a day to open its events |
-| **strip** | wide and short, under 300 px tall | date tile, this week's seven days, and the next events |
-| **mini** | tiny tiles, under 240 px | a tear-off style date tile: weekday, big date, clock and next event |
+| **Tile** | under about 240 px | weekday, a big date, the clock and the next event |
+| **Week strip** | wide and short | the date tile, this week's seven days and what's next |
+| **Month card** | medium squares | the month with coloured dots; tap a day for its events |
+| **Portrait** | tall screens | a date band, the month grid, then the agenda and "coming up" |
+| **Landscape** | wide screens | the date tile and agenda beside a month grid with event labels |
 
-Inside each layout, sizes scale with the box: the big date, the type, and how many event chips fit in a day cell (it falls back to dots when cells get small).
+Inside each shape, sizes keep scaling: the big date, the type, and how many event labels fit in a day.
 
-## Features
+## Install
 
-- **Events**: add, edit and delete, with all-day and multi-day events, start and end times, seven colours and notes. Events can repeat daily, weekly, monthly or yearly, and a single occurrence can be deleted on its own. Deleting can be undone.
-- **Touch first**: swipe the month left or right, tap a day to see its agenda, long-press a day to add an event, and tap the month title to jump to any month or year. All tap targets are at least 44 px.
-- **Keyboard**: arrow keys move the selected day, PageUp/PageDown change month, `T` goes to today, `N` adds an event, Enter opens the selected day.
-- **Locale aware**: month and weekday names, the first day of the week, weekends and the 12/24-hour clock all come from the device's locale. The interface is translated into English, Russian and Uzbek, and settings can override each of these.
-- **Wall calendar mode**: *Keep screen awake* (Screen Wake Lock) and *Full screen* in settings, a live clock, and the day rolls over at midnight on its own.
-- **.ics import and export**: open files from Google Calendar, Apple Calendar or Outlook (summary, times, all-day and multi-day events, daily/weekly/monthly/yearly repeats with `INTERVAL`, `BYDAY`, `UNTIL`, `COUNT` and `EXDATE`). Export writes everything back out.
-- **Light and dark** follow the system.
-- **Google Calendar** (when opened as a Claude artifact): your Google events appear next to your own events, each in its calendar's colour. They refresh every few minutes, and you can switch each calendar on or off in settings. They are read-only: tap one to see its details or open it in Google Calendar.
+### Android (phone or tablet)
 
-## Put it on a tablet
+1. [Download `calendar.apk`](https://github.com/strongded90x/calendar/releases/latest/download/calendar.apk) on the device and open it.
+2. Allow installing from that source when Android asks. Play Protect may warn about an unknown developer; choose **Install anyway**.
+3. Open **Calendar** and allow calendar access to see your Google and other synced calendars.
+4. To add the widget, long-press the home screen → **Widgets** → **Calendar**, then resize it as you like.
 
-The app has to be served over HTTPS before a tablet can install it. The simplest host is GitHub Pages:
+### iPad and any other tablet (web app)
 
-1. In this repository, open **Settings → Pages**, set *Source* to **Deploy from a branch**, pick the branch and `/ (root)`, and save.
-2. Open the Pages URL on the tablet.
-3. Install it:
-   - **iPad (Safari):** Share → **Add to Home Screen**.
-   - **Android (Chrome):** ⋮ menu → **Install app** (or **Add to Home screen**).
+Open the [web app](https://strongded90x.github.io/calendar/), then:
 
-It then opens full screen from its own icon and works offline. To use it as a wall calendar, open ⋯ → Settings and turn on **Keep screen awake**.
+- **iPad (Safari):** Share → **Add to Home Screen**.
+- **Android (Chrome):** ⋮ → **Install app**.
 
-To run it locally:
+It opens full screen from its own icon and works offline.
+
+## Home-screen widget (Android)
+
+| Size | Shows |
+| --- | --- |
+| Small | a red date tile with the next event |
+| Wide | the tile and your next events |
+| Narrow and tall | a date band with a list |
+| Large | a date band and the month grid with event dots |
+
+Tap a day to open the app on that day. The widget refreshes every 30 minutes, after midnight and whenever your events change.
+
+## Your calendars
+
+| Where it runs | Events from |
+| --- | --- |
+| Android app | events you add in the app, plus every calendar synced to the device (Google and others), read-only |
+| Web app | events you add, stored in that browser; `.ics` import and export to move them |
+| As a Claude artifact | events you add, synced to your Claude account, plus your Google Calendar through the Google Calendar connector, read-only |
+
+## Privacy
+
+Nothing leaves your device. The Android app asks only to *read* calendars, and the web app keeps events in the browser's own storage. Each person who opens a shared copy sees only their own events.
+
+## Build from source
+
+The web app is plain HTML, CSS and JavaScript with no build step:
 
 ```sh
-python3 -m http.server 8000
-# then open http://localhost:8000
+python3 -m http.server 8000   # open http://localhost:8000
 ```
 
-## Android app (APK)
-
-`android/` wraps the same page in a small native Android app (Android 6 or later). It adds:
-
-- **A home-screen widget** that resizes like the page does:
-  - small: a red date tile with the next event
-  - wide: the tile plus upcoming events
-  - narrow and tall: a date band with a list
-  - large: a date band plus a month grid with event dots
-  Tap a day to open the app on that day. The widget updates every 30 minutes, after midnight and whenever the app's events change.
-- **Your device's calendars**, including every Google account synced to the tablet. They're read-only, and the app asks once for calendar access. Tap an event to open it in the Calendar app.
-- **Offline use**: fonts are bundled. **Keep screen awake** and **Full screen** work through Android, and **Export .ics** opens Android's save dialog.
-
-Events you add in the app are stored in the app itself; the widget shows them too.
-
-Build it on Ubuntu or Debian, with no Android Studio or Gradle needed:
+The Android app builds on Ubuntu or Debian without Android Studio or Gradle:
 
 ```sh
 sudo apt-get install android-sdk-platform-23 aapt dalvik-exchange zipalign apksigner default-jdk
-./android/build.sh        # -> android/dist/calendar.apk
+./android/build.sh                       # -> android/dist/calendar.apk
+VERSION_NAME=1.1.0 ./android/build.sh    # set the version
 ```
 
-The first build creates a signing key at `android/keystore.jks` (ignored by git). Keep it: Android only installs an update over the existing app if both are signed with the same key. To install, copy the APK to the tablet, open it, and allow installs from that source when asked.
+### Releases
 
-## Embed it as a widget
+Publishing a GitHub release with a tag like `v1.1.0` runs [`.github/workflows/android.yml`](.github/workflows/android.yml). It builds the APK with that version, signs it and attaches it to the release as `calendar.apk`.
 
-Because the layout follows the size of its own box, any iframe size works:
+Signing uses two repository secrets, under **Settings → Secrets and variables → Actions**:
 
-```html
-<iframe src="https://YOUR-PAGES-URL/" style="width:420px;height:200px;border:0;border-radius:24px"></iframe>
-```
+| Secret | Value |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | the signing key, `android/keystore.jks`, encoded as base64 |
+| `ANDROID_KEYSTORE_PASSWORD` | its password |
 
-This works in kiosk browsers and dashboard tools (for example a webpage card in a home dashboard). Each iframe gets the layout that fits it: a small square shows the date tile, a wide strip shows the week, and a big panel shows the month.
+Every release has to be signed with the same key: Android only installs an update over an app signed with the key it was installed with. The key is never committed to this repository.
 
-## Google Calendar
-
-When the page runs as a Claude artifact, it reads Google Calendar through the viewer's own Google Calendar connector on claude.ai. It uses only two read tools, `list_calendars` and `list_events`, and the code is in `js/gcal.js`. Nothing is copied into the page or saved with it: each person who opens it sees their own calendar.
-
-- To set it up, connect **Google Calendar** on claude.ai under **Settings → Connectors**, open the calendar page, and allow the connector when Claude asks.
-- **Live months:** the current and next two months, plus the month on screen. Each person's month refreshes every 5 minutes, other months every 15, and nothing refreshes while the tab is hidden.
-- **Calendars shown:** the ones selected in Google Calendar. You can switch each on or off in ⋯ → Settings.
-- **When something goes wrong** (not connected, needs reconnecting, not allowed), a note at the top of the agenda and a dot on the ⋯ button say what to do. If a refresh fails, the last events stay on screen.
-
-Hosted on its own (GitHub Pages, a local server), the page can't reach a Claude connector, so the Google section stays hidden. To bring Google events into that version, export an .ics file from Google Calendar and import it.
-
-## Where events are stored
-
-Events are saved in the browser's local storage on that device, and the app asks the browser to keep that storage persistent. Use **Export .ics** to back them up or move them to another device.
-
-When the page runs as a Claude artifact, events are also synced to the viewer's own private storage in their Claude account, so they follow that person across devices.
-
-## Files
+## Project layout
 
 ```
-index.html            markup, dialogs, icon sprite
-css/app.css           layouts, theme, components
-js/app.js             rendering, layout picking, events, recurrence, sync, gestures
-js/ics.js             .ics reader and writer
-js/gcal.js            Google Calendar through the viewer's Claude connector (read-only)
-js/devicecal.js       device calendars through the Android app's bridge (read-only)
-android/              Android app: WebView shell, calendar bridge, home-screen widget, build.sh
-sw.js                 offline cache
-manifest.webmanifest  install metadata
-icons/                app icons (SVG source plus PNG sizes)
+index.html, css/, js/   the calendar (web app, PWA and Claude artifact)
+  js/app.js             layouts, rendering, events, recurrence, gestures
+  js/ics.js             .ics reader and writer
+  js/gcal.js            Google Calendar through a Claude connector
+  js/devicecal.js       device calendars through the Android app
+android/                WebView app, calendar bridge, home-screen widget, build.sh
+docs/                   images for this page
 ```
+
+## Credits
+
+The typeface is [Archivo](https://fonts.google.com/specimen/Archivo) by Omnibus-Type, under the SIL Open Font License. The Android app bundles a copy for offline use.
