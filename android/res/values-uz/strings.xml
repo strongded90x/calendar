@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Taqvim</string>
+    <string name="widget_name">Taqvim</string>
+    <string name="today">Bugun</string>
+    <string name="tomorrow">Ertaga</string>
+    <string name="nothing">Reja yo‘q</string>
+    <string name="no_title">(Nomsiz)</string>
+</resources>

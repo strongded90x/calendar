@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="red">#CF3B27</color>
+    <color name="w_bg">#17181C</color>
+    <color name="w_ink">#F2F0ED</color>
+    <color name="w_mute">#9D9DA6</color>
+    <color name="w_faint">#5A5B62</color>
+    <color name="w_weekend">#FF7663</color>
+    <color name="w_line">#2A2B31</color>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/w_bg</item>
+        <item name="android:colorAccent">@color/red</item>
+        <item name="android:colorPrimary">@color/red</item>
+        <item name="android:colorPrimaryDark">@color/red</item>
+    </style>
+
+    <style name="WWd"><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:textColor">@color/on_red</item><item name="android:textSize">16sp</item><item name="android:textStyle">bold</item><item name="android:maxLines">1</item><item name="android:ellipsize">end</item></style>
+    <style name="WMon"><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:textColor">@color/on_red</item><item name="android:textSize">13sp</item><item name="android:alpha">0.9</item><item name="android:maxLines">1</item><item name="android:ellipsize">end</item></style>
+    <style name="WNum"><item name="android:textColor">@color/on_red</item><item name="android:textStyle">bold</item><item name="android:fontFamily">sans-serif-condensed</item><item name="android:includeFontPadding">false</item><item name="android:maxLines">1</item><item name="android:letterSpacing">-0.04</item></style>
+    <style name="WNext"><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:textColor">@color/on_red</item><item name="android:textSize">13sp</item><item name="android:maxLines">1</item><item name="android:ellipsize">end</item></style>
+    <style name="WTitle"><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:textColor">@color/w_ink</item><item name="android:textSize">15sp</item><item name="android:textStyle">bold</item><item name="android:maxLines">1</item><item name="android:ellipsize">end</item></style>
+    <style name="WSub"><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:textColor">@color/w_mute</item><item name="android:textSize">12sp</item><item name="android:maxLines">1</item><item name="android:ellipsize">end</item></style>
+    <style name="WDot"><item name="android:layout_width">wrap_content</item><item name="android:layout_height">wrap_content</item><item name="android:text">●</item><item name="android:textSize">11sp</item><item name="android:paddingTop">3dp</item><item name="android:layout_marginEnd">10dp</item></style>
+</resources>

@@ -48,6 +48,30 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
+## Android app (APK)
+
+`android/` wraps the same page in a small native Android app (Android 6 or later). It adds:
+
+- **A home-screen widget** that resizes like the page does:
+  - small: a red date tile with the next event
+  - wide: the tile plus upcoming events
+  - narrow and tall: a date band with a list
+  - large: a date band plus a month grid with event dots
+  Tap a day to open the app on that day. The widget updates every 30 minutes, after midnight and whenever the app's events change.
+- **Your device's calendars**, including every Google account synced to the tablet. They're read-only, and the app asks once for calendar access. Tap an event to open it in the Calendar app.
+- **Offline use**: fonts are bundled. **Keep screen awake** and **Full screen** work through Android, and **Export .ics** opens Android's save dialog.
+
+Events you add in the app are stored in the app itself; the widget shows them too.
+
+Build it on Ubuntu or Debian, with no Android Studio or Gradle needed:
+
+```sh
+sudo apt-get install android-sdk-platform-23 aapt dalvik-exchange zipalign apksigner default-jdk
+./android/build.sh        # -> android/dist/calendar.apk
+```
+
+The first build creates a signing key at `android/keystore.jks` (ignored by git). Keep it: Android only installs an update over the existing app if both are signed with the same key. To install, copy the APK to the tablet, open it, and allow installs from that source when asked.
+
 ## Embed it as a widget
 
 Because the layout follows the size of its own box, any iframe size works:
@@ -83,6 +107,8 @@ css/app.css           layouts, theme, components
 js/app.js             rendering, layout picking, events, recurrence, sync, gestures
 js/ics.js             .ics reader and writer
 js/gcal.js            Google Calendar through the viewer's Claude connector (read-only)
+js/devicecal.js       device calendars through the Android app's bridge (read-only)
+android/              Android app: WebView shell, calendar bridge, home-screen widget, build.sh
 sw.js                 offline cache
 manifest.webmanifest  install metadata
 icons/                app icons (SVG source plus PNG sizes)

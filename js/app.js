@@ -54,7 +54,11 @@
       gBlocked: 'Google Calendar isn’t available here.', gApproval: 'Google Calendar needs your approval.',
       gStale: 'Couldn’t refresh Google Calendar. Showing what it sent {n}.', gError: 'Couldn’t reach Google Calendar.',
       gUnread: 'Google Calendar answered in a form this page can’t read.', allow: 'Allow', tryAgain: 'Try again', refresh: 'Refresh',
-      openG: 'Open in Google Calendar', busy: '(No title)', readOnly: 'From Google Calendar. Change it there.'
+      openG: 'Open in Google Calendar', busy: '(No title)', readOnly: 'From Google Calendar. Change it there.',
+      dTitle: 'Calendars on this device', dShow: 'Show device calendars', dAsk: 'Show events from this tablet’s calendars, including Google Calendar?',
+      dDenied: 'Calendar access is off. Turn it on in Android Settings → Apps → Calendar → Permissions.',
+      dInfo: 'Events from the accounts synced on this device. They’re read-only here.', openDev: 'Open in Calendar app',
+      dReadOnly: 'From a calendar on this device. Change it in your Calendar app.', saved: 'Saved', saveFailed: 'Couldn’t save the file'
     },
     ru: {
       today: 'Сегодня', tomorrow: 'Завтра', yesterday: 'Вчера', add: 'Новое событие', edit: 'Изменить событие',
@@ -76,7 +80,11 @@
       gBlocked: 'Google Календарь здесь недоступен.', gApproval: 'Google Календарю нужно ваше разрешение.',
       gStale: 'Не удалось обновить Google Календарь. Показаны данные, полученные {n}.', gError: 'Не удалось связаться с Google Календарём.',
       gUnread: 'Google Календарь ответил в формате, который страница не может прочитать.', allow: 'Разрешить', tryAgain: 'Повторить', refresh: 'Обновить',
-      openG: 'Открыть в Google Календаре', busy: '(Без названия)', readOnly: 'Из Google Календаря. Изменить можно там.'
+      openG: 'Открыть в Google Календаре', busy: '(Без названия)', readOnly: 'Из Google Календаря. Изменить можно там.',
+      dTitle: 'Календари на устройстве', dShow: 'Показывать календари устройства', dAsk: 'Показывать события из календарей планшета, включая Google Календарь?',
+      dDenied: 'Доступ к календарю выключен. Включите его в настройках Android: Приложения → Календарь → Разрешения.',
+      dInfo: 'События из аккаунтов, синхронизированных на устройстве. Здесь их можно только смотреть.', openDev: 'Открыть в приложении «Календарь»',
+      dReadOnly: 'Из календаря на устройстве. Изменить можно в приложении «Календарь».', saved: 'Сохранено', saveFailed: 'Не удалось сохранить файл'
     },
     uz: {
       today: 'Bugun', tomorrow: 'Ertaga', yesterday: 'Kecha', add: 'Yangi tadbir', edit: 'Tadbirni tahrirlash',
@@ -98,7 +106,11 @@
       gBlocked: 'Google Taqvim bu yerda mavjud emas.', gApproval: 'Google Taqvim uchun ruxsatingiz kerak.',
       gStale: 'Google Taqvimni yangilab bo‘lmadi. {n} olingan ma’lumot ko‘rsatilmoqda.', gError: 'Google Taqvimga ulanib bo‘lmadi.',
       gUnread: 'Google Taqvim javobini bu sahifa o‘qiy olmadi.', allow: 'Ruxsat berish', tryAgain: 'Qayta urinish', refresh: 'Yangilash',
-      openG: 'Google Taqvimda ochish', busy: '(Nomsiz)', readOnly: 'Google Taqvimdan. U yerda o‘zgartiring.'
+      openG: 'Google Taqvimda ochish', busy: '(Nomsiz)', readOnly: 'Google Taqvimdan. U yerda o‘zgartiring.',
+      dTitle: 'Qurilmadagi taqvimlar', dShow: 'Qurilma taqvimlarini ko‘rsatish', dAsk: 'Planshet taqvimlaridagi tadbirlarni, jumladan Google Taqvimni ko‘rsataymi?',
+      dDenied: 'Taqvimga ruxsat o‘chirilgan. Uni Android sozlamalarida yoqing: Ilovalar → Taqvim → Ruxsatlar.',
+      dInfo: 'Qurilmada sinxronlangan hisoblardagi tadbirlar. Bu yerda faqat ko‘rish mumkin.', openDev: 'Taqvim ilovasida ochish',
+      dReadOnly: 'Qurilmadagi taqvimdan. Uni Taqvim ilovasida o‘zgartiring.', saved: 'Saqlandi', saveFailed: 'Faylni saqlab bo‘lmadi'
     }
   };
 
@@ -131,6 +143,30 @@
       dayLong: mk({ day: 'numeric', month: 'long' }),
       dayLongY: mk({ day: 'numeric', month: 'long', year: 'numeric' }),
       dayShort: mk({ weekday: 'short', day: 'numeric' })
+    };
+    if (lang === 'uz' && !intlKnows('uz')) Object.assign(FM, uzNames());
+  }
+
+  // Some engines (Chromium, Android WebView) ship no Uzbek date names and print "M12" or English; use our own then.
+  function intlKnows(code) {
+    try { return new Intl.DateTimeFormat(code, { month: 'long' }).resolvedOptions().locale.split('-')[0] === code && !/^M\d/.test(new Intl.DateTimeFormat(code, { month: 'long' }).format(new Date(2026, 11, 1))); } catch (_) { return false; }
+  }
+  function uzNames() {
+    const M = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+    const MS = ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek'];
+    const W = ['yakshanba', 'dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba'];
+    const WS = ['Yak', 'Dush', 'Sesh', 'Chor', 'Pay', 'Jum', 'Shan'];
+    const WN = ['Y', 'D', 'S', 'C', 'P', 'J', 'S'];
+    const f = fn => ({ format: fn });
+    return {
+      month: f(d => M[d.getMonth()]),
+      monthShort: f(d => MS[d.getMonth()]),
+      wd: f(d => W[d.getDay()]),
+      wdShort: f(d => WS[d.getDay()]),
+      wdNarrow: f(d => WN[d.getDay()]),
+      dayLong: f(d => d.getDate() + '-' + M[d.getMonth()]),
+      dayLongY: f(d => d.getFullYear() + '-yil ' + d.getDate() + '-' + M[d.getMonth()]),
+      dayShort: f(d => WS[d.getDay()] + ', ' + d.getDate())
     };
   }
 
@@ -265,7 +301,11 @@
   let hiddenSamples = LS.get('hiddenSamples', []);
   function hideSamples(ids) { hiddenSamples = ids; LS.set('hiddenSamples', ids); }
   /* Google Calendar (read-only, only inside Claude): see js/gcal.js */
-  const gcal = window.GCal ? window.GCal({ hidden: settings.gcalHidden, onChange: onGoogle }) : { events: [], calendars: [], status: 'off', available: false, init() {}, ensure() {} };
+  const AC = window.AndroidCal || null; // the Android app's bridge (android/), absent on the web
+  const gcal = AC && window.DeviceCal ? window.DeviceCal({ hidden: settings.gcalHidden, onChange: onGoogle })
+    : window.GCal ? window.GCal({ hidden: settings.gcalHidden, onChange: onGoogle })
+    : { events: [], calendars: [], status: 'off', available: false, init() {}, ensure() {} };
+  const isDev = () => gcal.kind === 'device';
   const gEvents = () => (settings.gcal !== false ? gcal.events : []);
   const gUsed = () => gcal.available && settings.gcal !== false && (gcal.events.length > 0 || LS.get('gcalSeen', false));
 
@@ -478,6 +518,7 @@
   /* ---------- Google Calendar status ---------- */
   function gText() {
     const s = gcal.status;
+    if (isDev()) return t({ on: 'dInfo', noperm: 'dAsk', denied: 'dDenied' }[s] || 'gError');
     if (s === 'on') return t('gUpdated', ago(gcal.storedAt));
     if (s === 'stale') return t('gStale', ago(gcal.storedAt));
     if (s === 'held' && gcal.message) return gcal.message;
@@ -485,6 +526,7 @@
   }
   function gAction() {
     const s = gcal.status;
+    if (isDev()) return s === 'noperm' ? 'allow' : '';
     if (s === 'approval' || s === 'denied') return 'allow';
     if (s === 'not_connected' || s === 'reauth' || s === 'error' || s === 'stale' || s === 'unreadable') return 'tryAgain';
     return '';
@@ -495,7 +537,7 @@
     const fine = gcal.status === 'on' || gcal.status === 'loading';
     const act = gAction();
     const html = `<span>${esc(gText())}</span>` + (act ? ` <button type="button" data-g="${act}">${esc(t(act))}</button>` : '');
-    $('#gNote').hidden = !(show && fine);
+    $('#gNote').hidden = !(show && fine) || isDev(); // device calendars sync themselves: no freshness line
     $('#gWarn').hidden = !(show && !fine);
     $(fine ? '#gNote' : '#gWarn').innerHTML = show ? html : '';
     $('#menuBtn').classList.toggle('alert', show && !fine);
@@ -505,12 +547,14 @@
     box.hidden = !gcal.available;
     if (!gcal.available) return;
     $('#setGcal').checked = settings.gcal !== false;
+    $('#gSet h3').textContent = t(isDev() ? 'dTitle' : 'google');
+    $('#setGcal').previousElementSibling.textContent = t(isDev() ? 'dShow' : 'gShow');
     const act = gAction();
     $('#gStatus').innerHTML = `<span>${esc(gText())}</span>` + (act ? ` <button type="button" data-g="${act}">${esc(t(act))}</button>` : '');
     $('#gCals').hidden = settings.gcal === false || !gcal.calendars.length;
     $('#gCals').innerHTML = gcal.calendars.map((c, i) =>
       `<label class="switch gc"><span><i style="--c:${c.hex}"></i>${esc(c.name)}</span><input type="checkbox" id="gCal${i}" data-cal="${esc(c.id)}"${c.on ? ' checked' : ''}><i></i></label>`).join('');
-    $('#gRefresh').hidden = !(gcal.status === 'on' || gcal.status === 'stale') || settings.gcal === false;
+    $('#gRefresh').hidden = !(gcal.status === 'on' || gcal.status === 'stale') || settings.gcal === false || isDev();
   }
   function onGoogle() {
     if (gcal.events.length) LS.set('gcalSeen', true);
@@ -551,6 +595,32 @@
     renderAgenda();
     renderWeek();
     if ($('#day').open) renderDaySheet();
+    pushWidget();
+  }
+
+  /* the Android home-screen widget reads device calendars itself; it gets this page's own events from here */
+  const HEX = ['#3b6cf6', '#12a17a', '#f0a020', '#8b5cf6', '#ec4f8c', '#0ea5c6', '#6b7280'];
+  let widgetTimer = 0;
+  function pushWidget() {
+    if (!AC || !AC.setWidgetData) return;
+    clearTimeout(widgetTimer);
+    widgetTimer = setTimeout(() => {
+      const td = dateOf(S.today);
+      const from = addDays(keyOf(new Date(td.getFullYear(), td.getMonth(), 1)), -7);
+      const local = [];
+      for (let i = 0; i < 75 && local.length < 2000; i++) {
+        const k = addDays(from, i);
+        Store.list.forEach(e => {
+          if (!occurs(e, k)) return;
+          const o = { d: k, a: e.allDay ? 1 : 0, t: String(e.title || ''), c: HEX[e.color | 0] || HEX[0] };
+          if (!e.allDay) { o.s = e.start; if (e.end) o.e = e.end; }
+          local.push(o);
+        });
+      }
+      try {
+        AC.setWidgetData(JSON.stringify({ local, deviceOn: settings.gcal !== false, hiddenCals: (settings.gcalHidden || []).join(',') }));
+      } catch (_) { /* older app */ }
+    }, 400);
   }
 
   /* ---------- navigation ---------- */
@@ -703,8 +773,18 @@
     $('#gevDesc').textContent = e.desc;
     $('#gevDesc').hidden = !e.desc;
     const a = $('#gevLink');
-    a.hidden = !e.link;
-    if (e.link) a.href = e.link;
+    $('#gev .note').textContent = t(e.dev ? 'dReadOnly' : 'readOnly');
+    if (e.dev) {
+      a.hidden = !(AC && AC.openEvent);
+      a.href = '#';
+      a.textContent = t('openDev');
+      a.onclick = ev => { ev.preventDefault(); AC.openEvent(e.eventId, e.beginMs, e.endMs); };
+    } else {
+      a.hidden = !e.link;
+      if (e.link) a.href = e.link;
+      a.textContent = t('openG');
+      a.onclick = null;
+    }
     if (!gev.open) gev.showModal();
   }
   function openEvent(e, k) {
@@ -755,10 +835,11 @@
     SET.lang.value = settings.lang;
     SET.weekNums.checked = !!settings.weekNums;
     SET.wake.checked = !!settings.wake;
-    $('#wakeRow').hidden = !('wakeLock' in navigator);
-    const fsOk = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    $('#wakeRow').hidden = !AC && !('wakeLock' in navigator);
+    const fsOk = !!(AC || document.fullscreenEnabled || document.webkitFullscreenEnabled);
     $('#fsBtn').hidden = !fsOk;
-    $('#fsBtn').textContent = t(document.fullscreenElement || document.webkitFullscreenElement ? 'exitFullscreen' : 'fullscreen');
+    const fsOn = AC ? AC.isFullscreen() : !!(document.fullscreenElement || document.webkitFullscreenElement);
+    $('#fsBtn').textContent = t(fsOn ? 'exitFullscreen' : 'fullscreen');
     $('#storeNote').textContent = (Store.cloud ? t('cloud') : t('local')) + (showingSamples() ? ' ' + t('sample') : '');
   }
   Object.keys(SET).forEach(k => SET[k].addEventListener('change', () => {
@@ -791,6 +872,7 @@
   });
 
   $('#fsBtn').addEventListener('click', () => {
+    if (AC) { AC.setFullscreen(!AC.isFullscreen()); setTimeout(syncSettingsForm, 250); return; }
     const d = document, el = d.documentElement;
     const p = (d.fullscreenElement || d.webkitFullscreenElement)
       ? (d.exitFullscreen || d.webkitExitFullscreen).call(d)
@@ -800,6 +882,7 @@
 
   let lock = null;
   async function keepAwake() {
+    if (AC) { AC.keepAwake(!!settings.wake); return; }
     if (!settings.wake || !('wakeLock' in navigator)) {
       if (lock) { try { lock.release(); } catch (_) { /* already released */ } lock = null; }
       return;
@@ -822,6 +905,7 @@
   });
   $('#icsOut').addEventListener('click', async () => {
     const text = window.ICS.build(Store.list);
+    if (AC) { AC.saveFile('calendar.ics', text); return; }
     const inClaude = !!(window.claude && window.claude.use);
     if (!inClaude) {
       const a = document.createElement('a');
@@ -950,6 +1034,30 @@
   (function loop() { setTimeout(() => { tick(); loop(); }, 60000 - (Date.now() % 60000) + 40); })();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(); keepAwake(); } });
   document.addEventListener('fullscreenchange', syncSettingsForm);
+
+  /* ---------- Android app hooks (android/MainActivity calls these) ---------- */
+  if (AC) {
+    window.__androidTheme = mode => { document.documentElement.dataset.theme = mode === 'dark' ? 'dark' : 'light'; };
+    try { window.__androidTheme(AC.night() ? 'dark' : 'light'); } catch (_) { /* older app */ }
+    window.__androidBack = () => {
+      const open = $$('dialog').filter(d => d.open);
+      if (open.length) { open[open.length - 1].close(); return true; }
+      if (S.sel !== S.today || S.view.y !== dateOf(S.today).getFullYear() || S.view.m !== dateOf(S.today).getMonth()) { goToday(); return true; }
+      return false;
+    };
+    window.__androidOpenDate = k => {
+      if (!isKey(k)) return;
+      $$('dialog').forEach(d => { if (d.open) d.close(); });
+      select(k);
+      if (!hasPanel()) openDay(k);
+    };
+    window.__androidCal = type => {
+      if (type === 'permission') { gcal.permissionResult(); return; }
+      tick();
+      gcal.refresh();
+    };
+    window.__androidSaved = ok => toast(t(ok ? 'saved' : 'saveFailed'));
+  }
 
   /* ---------- boot ---------- */
   const hot = window.claude && window.claude.hot;

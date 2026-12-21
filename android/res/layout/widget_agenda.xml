@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal" android:background="@drawable/w_card">
+    <LinearLayout android:layout_width="118dp" android:layout_height="match_parent" android:orientation="vertical"
+        android:background="@drawable/w_tile_left" android:paddingStart="14dp" android:paddingEnd="10dp" android:paddingTop="12dp" android:paddingBottom="10dp">
+
+        <TextView android:id="@+id/wd" style="@style/WWd" />
+        <TextView android:id="@+id/mon" style="@style/WMon" />
+        <TextView android:id="@+id/num" style="@style/WNum" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:textSize="60sp" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical"
+        android:gravity="center_vertical" android:paddingStart="14dp" android:paddingEnd="12dp" android:paddingTop="8dp" android:paddingBottom="8dp">
+        <LinearLayout android:id="@+id/r0" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="4dp" android:paddingBottom="4dp">
+            <TextView android:id="@+id/d0" style="@style/WDot" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/t0" style="@style/WTitle" />
+                <TextView android:id="@+id/s0" style="@style/WSub" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/r1" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="4dp" android:paddingBottom="4dp">
+            <TextView android:id="@+id/d1" style="@style/WDot" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/t1" style="@style/WTitle" />
+                <TextView android:id="@+id/s1" style="@style/WSub" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/r2" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="4dp" android:paddingBottom="4dp">
+            <TextView android:id="@+id/d2" style="@style/WDot" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/t2" style="@style/WTitle" />
+                <TextView android:id="@+id/s2" style="@style/WSub" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/r3" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="4dp" android:paddingBottom="4dp">
+            <TextView android:id="@+id/d3" style="@style/WDot" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/t3" style="@style/WTitle" />
+                <TextView android:id="@+id/s3" style="@style/WSub" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/r4" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="4dp" android:paddingBottom="4dp">
+            <TextView android:id="@+id/d4" style="@style/WDot" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/t4" style="@style/WTitle" />
+                <TextView android:id="@+id/s4" style="@style/WSub" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/r5" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="4dp" android:paddingBottom="4dp">
+            <TextView android:id="@+id/d5" style="@style/WDot" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/t5" style="@style/WTitle" />
+                <TextView android:id="@+id/s5" style="@style/WSub" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/nothing" android:textColor="@color/w_mute" android:textSize="14sp" android:paddingTop="6dp" android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>
