@@ -111,7 +111,7 @@ VERSION_NAME=1.1.0 ./android/build.sh    # задать версию
 
 ### Релизы
 
-Когда вы публикуете релиз на GitHub с тегом вроде `v1.1.0`, запускается [`.github/workflows/android.yml`](.github/workflows/android.yml). Он собирает APK с этой версией, подписывает его и прикрепляет к релизу как `calendar.apk`.
+Когда вы публикуете релиз на GitHub с тегом вроде `v1.1.0`, запускается [`.github/workflows/android.yml`](.github/workflows/android.yml). Он собирает APK с этой версией, подписывает его и прикрепляет к релизу как `calendar.apk`. Заметки к релизам лежат в [`.github/release-notes/`](.github/release-notes/).
 
 Для подписи нужны два секрета репозитория (**Settings → Secrets and variables → Actions**):
 

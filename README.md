@@ -111,7 +111,7 @@ VERSION_NAME=1.1.0 ./android/build.sh    # set the version
 
 ### Releases
 
-Publishing a GitHub release with a tag like `v1.1.0` runs [`.github/workflows/android.yml`](.github/workflows/android.yml). It builds the APK with that version, signs it and attaches it to the release as `calendar.apk`.
+Publishing a release on GitHub with a tag like `v1.1.0` runs [`.github/workflows/android.yml`](.github/workflows/android.yml). It builds the APK with that version, signs it and attaches it to the release as `calendar.apk`. Release notes live in [`.github/release-notes/`](.github/release-notes/).
 
 Signing uses two repository secrets, under **Settings → Secrets and variables → Actions**:
 

@@ -1,8 +1,10 @@
 name: Android APK
 
-# Publishing a GitHub release (tag like v1.2.0) builds the APK with that version, signs it with the
-# key from the repository secrets and attaches it to the release as calendar.apk.
-# Run it by hand (Actions -> Android APK -> Run workflow) to get a test build as a workflow artifact.
+# Publishing a release on GitHub (tag like v1.2.0) attaches calendar.apk to it. The APK is built
+# for that version and signed with the key from the repository secrets; without the secrets, a
+# prebuilt signed APK at android/prebuilt/calendar-<tag>.apk is attached if there is one.
+# Release notes for each version are kept in .github/release-notes/<tag>.md.
+# Run it by hand (Actions -> Android APK -> Run workflow) for a test build kept as a workflow artifact.
 #
 # Secrets (Settings -> Secrets and variables -> Actions):
 #   ANDROID_KEYSTORE_BASE64    base64 of android/keystore.jks
@@ -20,6 +22,8 @@ permissions:
 jobs:
   apk:
     runs-on: ubuntu-24.04
+    env:
+      TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -29,12 +33,11 @@ jobs:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
-          if [ -z "$KEYSTORE_B64" ] || [ -z "$KEYSTORE_PASS" ]; then
-            echo "::warning::No signing key: add ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD to the repository secrets (see README). Skipping the build so no APK with a different key gets published."
-            echo "ok=false" >> "$GITHUB_OUTPUT"
-          else
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASS" ]; then
             echo "$KEYSTORE_B64" | base64 -d > android/keystore.jks
             echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Install Android build tools
@@ -47,17 +50,27 @@ jobs:
         if: steps.key.outputs.ok == 'true'
         env:
           KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          VERSION_NAME: ${{ github.event_name == 'release' && github.event.release.tag_name || '' }}
+          VERSION_NAME: ${{ env.TAG }}
         run: ./android/build.sh
 
-      - name: Attach to the release
-        if: steps.key.outputs.ok == 'true' && github.event_name == 'release'
+      - name: Use the prebuilt APK
+        if: steps.key.outputs.ok != 'true'
+        run: |
+          if [ -n "$TAG" ] && [ -f "android/prebuilt/calendar-$TAG.apk" ]; then
+            mkdir -p android/dist
+            cp "android/prebuilt/calendar-$TAG.apk" android/dist/calendar.apk
+          else
+            echo "::warning::No signing key: add ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD to the repository secrets (see README). No APK was built, so none signed with a different key gets published."
+          fi
+
+      - name: Attach the APK
+        if: env.TAG != '' && hashFiles('android/dist/calendar.apk') != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" android/dist/calendar.apk --clobber
+        run: gh release upload "$TAG" android/dist/calendar.apk --clobber
 
       - name: Keep as a workflow artifact
-        if: steps.key.outputs.ok == 'true'
+        if: hashFiles('android/dist/calendar.apk') != ''
         uses: actions/upload-artifact@v4
         with:
           name: calendar-apk
