@@ -1,1 +1,76 @@
 # calendar
+
+A calendar widget for tablets that changes its layout to fit whatever space it gets: a full screen in landscape or portrait, a phone, or a small tile embedded in a dashboard.
+
+It's plain HTML, CSS and JavaScript, with no build step and no dependencies. It works offline once installed, and it follows the device's language and its light or dark mode.
+
+## Layouts
+
+The widget measures its own box (not the screen), so it adapts the same way whether it fills the tablet or sits in a small iframe.
+
+| Layout | When | What it shows |
+| --- | --- | --- |
+| **split** | landscape, at least 640 px wide | red date tile with clock and next event, the selected day's agenda and what's coming up on the left; month grid with event chips on the right |
+| **stack** | portrait tablets and phones | date band across the top, month grid, then agenda and "coming up" side by side when there's room |
+| **card** | medium squares, up to about 640 × 680 | month grid with coloured dots; tap a day to open its events |
+| **strip** | wide and short, under 300 px tall | date tile, this week's seven days, and the next events |
+| **mini** | tiny tiles, under 240 px | a tear-off style date tile: weekday, big date, clock and next event |
+
+Inside each layout, sizes scale with the box: the big date, the type, and how many event chips fit in a day cell (it falls back to dots when cells get small).
+
+## Features
+
+- **Events**: add, edit and delete, with all-day and multi-day events, start and end times, seven colours and notes. Events can repeat daily, weekly, monthly or yearly, and a single occurrence can be deleted on its own. Deleting can be undone.
+- **Touch first**: swipe the month left or right, tap a day to see its agenda, long-press a day to add an event, and tap the month title to jump to any month or year. All tap targets are at least 44 px.
+- **Keyboard**: arrow keys move the selected day, PageUp/PageDown change month, `T` goes to today, `N` adds an event, Enter opens the selected day.
+- **Locale aware**: month and weekday names, the first day of the week, weekends and the 12/24-hour clock all come from the device's locale. The interface is translated into English, Russian and Uzbek, and settings can override each of these.
+- **Wall calendar mode**: *Keep screen awake* (Screen Wake Lock) and *Full screen* in settings, a live clock, and the day rolls over at midnight on its own.
+- **.ics import and export**: open files from Google Calendar, Apple Calendar or Outlook (summary, times, all-day and multi-day events, daily/weekly/monthly/yearly repeats with `INTERVAL`, `BYDAY`, `UNTIL`, `COUNT` and `EXDATE`). Export writes everything back out.
+- **Light and dark** follow the system.
+
+## Put it on a tablet
+
+The app has to be served over HTTPS before a tablet can install it. The simplest host is GitHub Pages:
+
+1. In this repository, open **Settings → Pages**, set *Source* to **Deploy from a branch**, pick the branch and `/ (root)`, and save.
+2. Open the Pages URL on the tablet.
+3. Install it:
+   - **iPad (Safari):** Share → **Add to Home Screen**.
+   - **Android (Chrome):** ⋮ menu → **Install app** (or **Add to Home screen**).
+
+It then opens full screen from its own icon and works offline. To use it as a wall calendar, open ⋯ → Settings and turn on **Keep screen awake**.
+
+To run it locally:
+
+```sh
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+## Embed it as a widget
+
+Because the layout follows the size of its own box, any iframe size works:
+
+```html
+<iframe src="https://YOUR-PAGES-URL/" style="width:420px;height:200px;border:0;border-radius:24px"></iframe>
+```
+
+This works in kiosk browsers and dashboard tools (for example a webpage card in a home dashboard). Each iframe gets the layout that fits it: a small square shows the date tile, a wide strip shows the week, and a big panel shows the month.
+
+## Where events are stored
+
+Events are saved in the browser's local storage on that device, and the app asks the browser to keep that storage persistent. Use **Export .ics** to back them up or move them to another device.
+
+When the page runs as a Claude artifact, events are also synced to the viewer's own private storage in their Claude account, so they follow that person across devices.
+
+## Files
+
+```
+index.html            markup, dialogs, icon sprite
+css/app.css           layouts, theme, components
+js/app.js             rendering, layout picking, events, recurrence, sync, gestures
+js/ics.js             .ics reader and writer
+sw.js                 offline cache
+manifest.webmanifest  install metadata
+icons/                app icons (SVG source plus PNG sizes)
+```

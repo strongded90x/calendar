@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tablet calendar</title>
+<meta name="claude:search" content="A full-screen calendar widget for tablets that reshapes itself to any size: a big red tear-off date tile when small, a week strip when wide and short, a month grid with event chips and a day agenda when large. Tap a day to see its plans, add, edit and repeat events, import or export .ics files, and keep the screen awake as a wall calendar. Also known as a wall planner, desk calendar or month view.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e5412d">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Calendar">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></symbol>
+</svg>
+
+<div id="app" data-layout="split">
+  <section id="today" class="today" tabindex="0" aria-label="Today">
+    <div id="tNum" class="t-num"></div>
+    <div class="t-meta">
+      <div id="tWd" class="t-wd"></div>
+      <div id="tMon" class="t-mon"></div>
+    </div>
+    <div class="t-aux"><span id="tClock" class="clock"></span><span id="tWeek" class="t-week"></span></div>
+    <p id="tNext" class="t-next"></p>
+  </section>
+
+  <section class="cal" aria-label="Month">
+    <header class="bar">
+      <button type="button" id="title" class="title" aria-live="polite"><span id="mName"></span><span id="mYear" class="yr"></span></button>
+      <div class="tools">
+        <button type="button" id="prev" class="icon" data-ta="prev" aria-label="Previous month"><svg><use href="#i-prev"/></svg></button>
+        <button type="button" id="todayBtn" class="pill" data-t="today">Today</button>
+        <button type="button" id="next" class="icon" data-ta="next" aria-label="Next month"><svg><use href="#i-next"/></svg></button>
+        <button type="button" id="addBtn" class="icon accent" data-ta="add" aria-label="New event"><svg><use href="#i-plus"/></svg></button>
+        <button type="button" id="menuBtn" class="icon" data-ta="settings" aria-label="Settings"><svg><use href="#i-more"/></svg></button>
+      </div>
+    </header>
+    <div id="dow" class="dow" aria-hidden="true"></div>
+    <div id="grid" class="grid" role="grid" aria-labelledby="title"></div>
+  </section>
+
+  <section class="side" aria-label="Agenda">
+    <div class="ag">
+      <div id="agHead" class="ag-head"></div>
+      <ul id="agList" class="list"></ul>
+    </div>
+    <div class="up">
+      <h3 data-t="comingUp">Coming up</h3>
+      <ul id="upList" class="list"></ul>
+      <p id="sampleNote" class="note" hidden><span data-t="sample">Sample events, shown until you add your own.</span> <button type="button" id="hideSamples" data-t="hideSamples">Hide them</button></p>
+    </div>
+  </section>
+
+  <section class="week" aria-label="This week">
+    <div id="weekRow" class="wrow"></div>
+    <ul id="wkList" class="list"></ul>
+  </section>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</div>
+
+<dialog id="dlg" class="sheet">
+  <form id="evForm" method="dialog">
+    <header>
+      <h2 id="dlgTitle">New event</h2>
+      <button type="button" class="icon" data-close data-ta="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </header>
+    <input type="text" id="evTitle" data-tp="titlePh" placeholder="What’s happening?" autocomplete="off" maxlength="140" enterkeyhint="done">
+    <label class="switch"><span data-t="allDay">All day</span><input type="checkbox" id="evAllDay"><i></i></label>
+    <div class="row">
+      <label><span data-t="date">Date</span><input type="date" id="evDate" required></label>
+      <label class="ad"><span data-t="endDate">Last day</span><input type="date" id="evEndDate"></label>
+    </div>
+    <div class="row tm">
+      <label><span data-t="start">Starts</span><input type="time" id="evStart"></label>
+      <label><span data-t="end">Ends</span><input type="time" id="evEnd"></label>
+    </div>
+    <label><span data-t="repeat">Repeat</span>
+      <select id="evRepeat">
+        <option value="none" data-t="never">Never</option>
+        <option value="daily" data-t="daily">Every day</option>
+        <option value="weekly" data-t="weekly">Every week</option>
+        <option value="monthly" data-t="monthly">Every month</option>
+        <option value="yearly" data-t="yearly">Every year</option>
+      </select>
+    </label>
+    <fieldset class="colors"><legend data-t="color">Colour</legend><div id="swatches" class="sw"></div></fieldset>
+    <label><span data-t="notes">Notes</span><textarea id="evNotes" rows="2"></textarea></label>
+    <footer>
+      <button type="button" id="evDelOne" class="btn danger" data-t="deleteOne">Delete this one</button>
+      <button type="button" id="evDel" class="btn danger" data-t="delete">Delete</button>
+      <span class="sp"></span>
+      <button type="button" class="btn" data-close data-t="cancel">Cancel</button>
+      <button type="submit" class="btn primary" id="evSave" data-t="save">Save</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="day" class="sheet">
+  <div class="dl">
+    <header>
+      <div><h2 id="dayH"></h2><p id="dayP" class="sub"></p></div>
+      <button type="button" class="icon" data-close data-ta="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </header>
+    <ul id="dayList" class="list"></ul>
+    <footer><span class="sp"></span><button type="button" id="dayAdd" class="btn primary" data-t="add">New event</button></footer>
+  </div>
+</dialog>
+
+<dialog id="mp" class="pop">
+  <div class="dl">
+    <header>
+      <button type="button" id="mpPrev" class="icon" data-ta="prevYear" aria-label="Previous year"><svg><use href="#i-prev"/></svg></button>
+      <h2 id="mpYear"></h2>
+      <button type="button" id="mpNext" class="icon" data-ta="nextYear" aria-label="Next year"><svg><use href="#i-next"/></svg></button>
+    </header>
+    <div id="mpGrid" class="mgrid"></div>
+    <footer><button type="button" id="mpToday" class="btn" data-t="today">Today</button><span class="sp"></span><button type="button" class="btn" data-close data-t="cancel">Cancel</button></footer>
+  </div>
+</dialog>
+
+<dialog id="menu" class="sheet">
+  <div class="dl">
+    <header>
+      <h2 data-t="settings">Settings</h2>
+      <button type="button" class="icon" data-close data-ta="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </header>
+    <label><span data-t="weekStart">Week starts on</span><select id="setWeekStart"><option value="auto" data-t="auto">Automatic</option><option value="1"></option><option value="0"></option><option value="6"></option></select></label>
+    <div class="row">
+      <label><span data-t="clock">Clock</span><select id="setClock"><option value="auto" data-t="auto">Automatic</option><option value="24" data-t="h24">24-hour</option><option value="12" data-t="h12">12-hour</option></select></label>
+      <label><span data-t="lang">Language</span><select id="setLang"><option value="auto" data-t="auto">Automatic</option><option value="en">English</option><option value="ru">Русский</option><option value="uz">O‘zbekcha</option></select></label>
+    </div>
+    <label class="switch"><span data-t="weekNums">Show week numbers</span><input type="checkbox" id="setWeekNums"><i></i></label>
+    <label class="switch" id="wakeRow"><span data-t="wake">Keep screen awake</span><input type="checkbox" id="setWake"><i></i></label>
+    <div class="btns">
+      <button type="button" id="fsBtn" class="btn" data-t="fullscreen">Full screen</button>
+      <button type="button" id="icsInBtn" class="btn" data-t="import">Import .ics</button>
+      <button type="button" id="icsOut" class="btn" data-t="export">Export .ics</button>
+      <input type="file" id="icsIn" accept=".ics,text/calendar" hidden>
+    </div>
+    <p id="storeNote" class="note"></p>
+  </div>
+</dialog>
+
+<script src="js/ics.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
