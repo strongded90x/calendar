@@ -47,7 +47,14 @@
       local: 'Events are saved in this browser on this device.', cloud: 'Events are saved to your Claude account and follow you to other devices.',
       imported: 'Imported {n} events', importNone: 'No events found in that file', copied: 'Calendar copied as .ics text',
       deleted: 'Event deleted', undo: 'Undo', untitled: 'Untitled', close: 'Close',
-      prev: 'Previous month', nextM: 'Next month', prevYear: 'Previous year', nextYear: 'Next year'
+      prev: 'Previous month', nextM: 'Next month', prevYear: 'Previous year', nextYear: 'Next year',
+      google: 'Google Calendar', gShow: 'Show Google Calendar', gUpdated: 'Google Calendar · updated {n}',
+      gLoading: 'Loading Google Calendar…', gNotConnected: 'Google Calendar isn’t connected. Add it on claude.ai under Settings → Connectors, then tap Try again.',
+      gReauth: 'Google Calendar needs to be reconnected on claude.ai under Settings → Connectors.', gDenied: 'Google Calendar is turned off for this page.',
+      gBlocked: 'Google Calendar isn’t available here.', gApproval: 'Google Calendar needs your approval.',
+      gStale: 'Couldn’t refresh Google Calendar. Showing what it sent {n}.', gError: 'Couldn’t reach Google Calendar.',
+      gUnread: 'Google Calendar answered in a form this page can’t read.', allow: 'Allow', tryAgain: 'Try again', refresh: 'Refresh',
+      openG: 'Open in Google Calendar', busy: '(No title)', readOnly: 'From Google Calendar. Change it there.'
     },
     ru: {
       today: 'Сегодня', tomorrow: 'Завтра', yesterday: 'Вчера', add: 'Новое событие', edit: 'Изменить событие',
@@ -62,7 +69,14 @@
       local: 'События хранятся в этом браузере на этом устройстве.', cloud: 'События сохраняются в вашем аккаунте Claude и доступны на других устройствах.',
       imported: 'Импортировано событий: {n}', importNone: 'В файле нет событий', copied: 'Календарь скопирован как текст .ics',
       deleted: 'Событие удалено', undo: 'Вернуть', untitled: 'Без названия', close: 'Закрыть',
-      prev: 'Предыдущий месяц', nextM: 'Следующий месяц', prevYear: 'Предыдущий год', nextYear: 'Следующий год'
+      prev: 'Предыдущий месяц', nextM: 'Следующий месяц', prevYear: 'Предыдущий год', nextYear: 'Следующий год',
+      google: 'Google Календарь', gShow: 'Показывать Google Календарь', gUpdated: 'Google Календарь · обновлено {n}',
+      gLoading: 'Загружаю Google Календарь…', gNotConnected: 'Google Календарь не подключён. Добавьте его на claude.ai в «Settings → Connectors» и нажмите «Повторить».',
+      gReauth: 'Переподключите Google Календарь на claude.ai в «Settings → Connectors».', gDenied: 'Google Календарь отключён для этой страницы.',
+      gBlocked: 'Google Календарь здесь недоступен.', gApproval: 'Google Календарю нужно ваше разрешение.',
+      gStale: 'Не удалось обновить Google Календарь. Показаны данные, полученные {n}.', gError: 'Не удалось связаться с Google Календарём.',
+      gUnread: 'Google Календарь ответил в формате, который страница не может прочитать.', allow: 'Разрешить', tryAgain: 'Повторить', refresh: 'Обновить',
+      openG: 'Открыть в Google Календаре', busy: '(Без названия)', readOnly: 'Из Google Календаря. Изменить можно там.'
     },
     uz: {
       today: 'Bugun', tomorrow: 'Ertaga', yesterday: 'Kecha', add: 'Yangi tadbir', edit: 'Tadbirni tahrirlash',
@@ -77,11 +91,18 @@
       local: 'Tadbirlar shu qurilmadagi brauzerda saqlanadi.', cloud: 'Tadbirlar Claude hisobingizda saqlanadi va boshqa qurilmalarda ham ko‘rinadi.',
       imported: '{n} ta tadbir import qilindi', importNone: 'Faylda tadbir topilmadi', copied: 'Kalendar .ics matni sifatida nusxalandi',
       deleted: 'Tadbir o‘chirildi', undo: 'Qaytarish', untitled: 'Nomsiz', close: 'Yopish',
-      prev: 'Oldingi oy', nextM: 'Keyingi oy', prevYear: 'Oldingi yil', nextYear: 'Keyingi yil'
+      prev: 'Oldingi oy', nextM: 'Keyingi oy', prevYear: 'Oldingi yil', nextYear: 'Keyingi yil',
+      google: 'Google Taqvim', gShow: 'Google Taqvimni ko‘rsatish', gUpdated: 'Google Taqvim · {n} yangilandi',
+      gLoading: 'Google Taqvim yuklanmoqda…', gNotConnected: 'Google Taqvim ulanmagan. Uni claude.ai saytida Settings → Connectors bo‘limida qo‘shing va «Qayta urinish»ni bosing.',
+      gReauth: 'Google Taqvimni claude.ai saytida Settings → Connectors bo‘limida qayta ulang.', gDenied: 'Google Taqvim bu sahifa uchun o‘chirilgan.',
+      gBlocked: 'Google Taqvim bu yerda mavjud emas.', gApproval: 'Google Taqvim uchun ruxsatingiz kerak.',
+      gStale: 'Google Taqvimni yangilab bo‘lmadi. {n} olingan ma’lumot ko‘rsatilmoqda.', gError: 'Google Taqvimga ulanib bo‘lmadi.',
+      gUnread: 'Google Taqvim javobini bu sahifa o‘qiy olmadi.', allow: 'Ruxsat berish', tryAgain: 'Qayta urinish', refresh: 'Yangilash',
+      openG: 'Google Taqvimda ochish', busy: '(Nomsiz)', readOnly: 'Google Taqvimdan. U yerda o‘zgartiring.'
     }
   };
 
-  const settings = Object.assign({ weekStart: 'auto', clock: 'auto', lang: 'auto', weekNums: false, wake: false }, LS.get('settings', {}));
+  const settings = Object.assign({ weekStart: 'auto', clock: 'auto', lang: 'auto', weekNums: false, wake: false, gcal: true, gcalHidden: [] }, LS.get('settings', {}));
   let lang = 'en', loc = 'en';
   const t = (k, n) => String((STR[lang] && STR[lang][k]) || STR.en[k] || k).replace('{n}', n);
   const cap = s => s ? s.charAt(0).toLocaleUpperCase(loc) + s.slice(1) : s;
@@ -144,6 +165,15 @@
     return cap(FM.wd.format(dateOf(k)));
   }
   const longDate = k => { const d = dateOf(k); return d.getFullYear() === dateOf(S.today).getFullYear() ? FM.dayLong.format(d) : FM.dayLongY.format(d); };
+  function ago(ms) {
+    if (!ms) return '';
+    let rtf;
+    try { rtf = new Intl.RelativeTimeFormat(loc, { numeric: 'auto' }); } catch (_) { return ''; }
+    const m = Math.round((ms - Date.now()) / 60000);
+    if (Math.abs(m) < 60) return rtf.format(m, 'minute');
+    const h = Math.round(m / 60);
+    return Math.abs(h) < 24 ? rtf.format(h, 'hour') : rtf.format(Math.round(h / 24), 'day');
+  }
 
   /* ---------- state ---------- */
   const now0 = new Date();
@@ -234,12 +264,19 @@
   let sampleCache = { day: '', list: [] };
   let hiddenSamples = LS.get('hiddenSamples', []);
   function hideSamples(ids) { hiddenSamples = ids; LS.set('hiddenSamples', ids); }
+  /* Google Calendar (read-only, only inside Claude): see js/gcal.js */
+  const gcal = window.GCal ? window.GCal({ hidden: settings.gcalHidden, onChange: onGoogle }) : { events: [], calendars: [], status: 'off', available: false, init() {}, ensure() {} };
+  const gEvents = () => (settings.gcal !== false ? gcal.events : []);
+  const gUsed = () => gcal.available && settings.gcal !== false && (gcal.events.length > 0 || LS.get('gcalSeen', false));
+
   function all() {
-    if (Store.list.length) return Store.list;
+    const g = gEvents();
+    if (Store.list.length || g.length) return g.length ? (Store.list.length ? Store.list.concat(g) : g) : Store.list;
+    if (gUsed()) return Store.list;
     if (sampleCache.day !== S.today + lang) sampleCache = { day: S.today + lang, list: samples() };
     return hiddenSamples.length ? sampleCache.list.filter(e => hiddenSamples.indexOf(e.id) < 0) : sampleCache.list;
   }
-  const showingSamples = () => !Store.list.length && all().length > 0;
+  const showingSamples = () => !Store.list.length && !gEvents().length && !gUsed() && all().length > 0;
   const findEvent = id => all().find(e => e.id === id);
 
   /* ---------- recurrence ---------- */
@@ -323,16 +360,21 @@
     let line = '';
     if (nx) {
       const when = nx.k === S.today ? (nx.e.allDay ? t('today') : tfmt(nx.e.start)) : relDay(nx.k) + (nx.e.allDay ? '' : ' ' + tfmt(nx.e.start));
-      line = `<b>${esc(when)}</b>${esc(nx.e.title)}`;
+      line = `<b>${esc(when)}</b>${esc(titleOf(nx.e))}`;
     }
     $('#tNext').innerHTML = line;
     $('#today').setAttribute('aria-label', `${t('today')}: ${cap(FM.wd.format(now))}, ${longDate(S.today)}`);
   }
 
+  // colour: one of the seven palette classes, or a Google calendar's own colour (validated hex in gcal.js)
+  const cc = e => (e.hex ? '' : ` c${e.color | 0}`);
+  const cs = e => (e.hex ? ` style="--c:${e.hex};--t:${e.tint}"` : '');
+  const titleOf = e => e.title || t(e.g ? 'busy' : 'untitled');
+  const dotsHtml = evs => `<span class="dots">${evs.slice(0, 3).map(e => `<i class="${cc(e)}"${cs(e)}></i>`).join('')}</span>`;
   function chipHtml(e) {
     return e.allDay
-      ? `<span class="chip ad c${e.color | 0}" data-id="${esc(e.id)}"><span>${esc(e.title)}</span></span>`
-      : `<span class="chip c${e.color | 0}" data-id="${esc(e.id)}"><b>${esc(tfmt(e.start))}</b><span>${esc(e.title)}</span></span>`;
+      ? `<span class="chip ad${cc(e)}"${cs(e)} data-id="${esc(e.id)}"><span>${esc(titleOf(e))}</span></span>`
+      : `<span class="chip${cc(e)}"${cs(e)} data-id="${esc(e.id)}"><b>${esc(tfmt(e.start))}</b><span>${esc(titleOf(e))}</span></span>`;
   }
 
   function renderMonth(dir) {
@@ -343,6 +385,10 @@
     const dim = new Date(y, m + 1, 0).getDate();
     const rows = Math.ceil((offset + dim) / 7);
     const wn = !!settings.weekNums;
+
+    const ymOf = d => d.getFullYear() + '-' + pad(d.getMonth() + 1);
+    const td = dateOf(S.today);
+    gcal.ensure([ymOf(new Date(td.getFullYear(), td.getMonth() + 1, 1)), ymOf(new Date(td.getFullYear(), td.getMonth() + 2, 1)), ymOf(td), ymOf(first)]);
 
     $('#mName').textContent = cap(FM.month.format(first));
     $('#mYear').textContent = y;
@@ -383,9 +429,9 @@
         body = shown.map(chipHtml).join('');
         if (evs.length > shown.length) more = `<span class="more">${esc(t('more', evs.length - shown.length))}</span>`;
       } else if (evs.length) {
-        body = `<span class="dots">${evs.slice(0, 3).map(e => `<i class="c${e.color | 0}"></i>`).join('')}</span>`;
+        body = dotsHtml(evs);
       }
-      const label = `${cap(FM.wd.format(d))}, ${longDate(k)}${evs.length ? ', ' + evs.map(e => e.title).join(', ') : ''}`;
+      const label = `${cap(FM.wd.format(d))}, ${longDate(k)}${evs.length ? ', ' + evs.map(titleOf).join(', ') : ''}`;
       html += `<div class="${cls.join(' ')}" role="gridcell" tabindex="${k === S.sel ? 0 : -1}" data-k="${k}" aria-selected="${k === S.sel}" aria-label="${esc(label)}"><div class="hd"><span class="n">${d.getDate()}</span>${more}</div>${body}</div>`;
     }
     const hadFocus = grid.contains(document.activeElement);
@@ -405,9 +451,10 @@
     } else {
       when = e.allDay ? esc(t('allDay')) : esc(tfmt(e.start)) + (e.end ? `<small>${esc(tfmt(e.end))}</small>` : '');
     }
-    return `<li><button type="button" class="ev c${e.color | 0}" data-id="${esc(e.id)}" data-k="${k}">` +
+    const sub = e.g ? (e.place || e.desc.split('\n')[0] || e.cal) : e.notes;
+    return `<li><button type="button" class="ev${cc(e)}"${cs(e)} data-id="${esc(e.id)}" data-k="${k}">` +
       `<span class="when">${when}</span>` +
-      `<span class="what"><b>${esc(e.title)}</b>${e.notes ? `<small>${esc(e.notes)}</small>` : ''}</span></button></li>`;
+      `<span class="what"><b>${esc(titleOf(e))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button></li>`;
   }
   function relDayShort(k) {
     const diff = dayNo(k) - dayNo(S.today);
@@ -425,6 +472,52 @@
     const up = upcoming(6, addDays(S.today, 1));
     $('#upList').innerHTML = up.length ? up.map(x => itemHtml(x.e, x.k, true)).join('') : `<li class="empty">${esc(t('noUpcoming'))}</li>`;
     $('#sampleNote').hidden = !showingSamples();
+    renderGNote();
+  }
+
+  /* ---------- Google Calendar status ---------- */
+  function gText() {
+    const s = gcal.status;
+    if (s === 'on') return t('gUpdated', ago(gcal.storedAt));
+    if (s === 'stale') return t('gStale', ago(gcal.storedAt));
+    if (s === 'held' && gcal.message) return gcal.message;
+    return t({ loading: 'gLoading', not_connected: 'gNotConnected', reauth: 'gReauth', denied: 'gDenied', blocked: 'gBlocked', approval: 'gApproval', unreadable: 'gUnread' }[s] || 'gError');
+  }
+  function gAction() {
+    const s = gcal.status;
+    if (s === 'approval' || s === 'denied') return 'allow';
+    if (s === 'not_connected' || s === 'reauth' || s === 'error' || s === 'stale' || s === 'unreadable') return 'tryAgain';
+    return '';
+  }
+  // freshness goes at the foot of the agenda; problems go at its top, with a dot on the settings button
+  function renderGNote() {
+    const show = gcal.available && settings.gcal !== false && gcal.status !== 'off';
+    const fine = gcal.status === 'on' || gcal.status === 'loading';
+    const act = gAction();
+    const html = `<span>${esc(gText())}</span>` + (act ? ` <button type="button" data-g="${act}">${esc(t(act))}</button>` : '');
+    $('#gNote').hidden = !(show && fine);
+    $('#gWarn').hidden = !(show && !fine);
+    $(fine ? '#gNote' : '#gWarn').innerHTML = show ? html : '';
+    $('#menuBtn').classList.toggle('alert', show && !fine);
+  }
+  function renderGSettings() {
+    const box = $('#gSet');
+    box.hidden = !gcal.available;
+    if (!gcal.available) return;
+    $('#setGcal').checked = settings.gcal !== false;
+    const act = gAction();
+    $('#gStatus').innerHTML = `<span>${esc(gText())}</span>` + (act ? ` <button type="button" data-g="${act}">${esc(t(act))}</button>` : '');
+    $('#gCals').hidden = settings.gcal === false || !gcal.calendars.length;
+    $('#gCals').innerHTML = gcal.calendars.map((c, i) =>
+      `<label class="switch gc"><span><i style="--c:${c.hex}"></i>${esc(c.name)}</span><input type="checkbox" id="gCal${i}" data-cal="${esc(c.id)}"${c.on ? ' checked' : ''}><i></i></label>`).join('');
+    $('#gRefresh').hidden = !(gcal.status === 'on' || gcal.status === 'stale') || settings.gcal === false;
+  }
+  function onGoogle() {
+    if (gcal.events.length) LS.set('gcalSeen', true);
+    if (!FM.time) return; // not started yet
+    renderAll();
+    if (menu.open) renderGSettings();
+    if (gev.open && gevEvent && !findEvent(gevEvent.id)) gev.close();
   }
 
   function renderWeek() {
@@ -435,7 +528,7 @@
       const k = addDays(S.today, i - off), d = dateOf(k), evs = eventsOn(k);
       html += `<button type="button" class="wd${k === S.today ? ' now' : ''}${isWeekend(d) ? ' we' : ''}" data-k="${k}" aria-label="${esc(cap(FM.wd.format(d)) + ', ' + longDate(k))}">` +
         `<small>${esc(cap(FM.wdShort.format(d)).replace(/\.$/, ''))}</small><b>${d.getDate()}</b>` +
-        `<span class="dots">${evs.slice(0, 3).map(e => `<i class="c${e.color | 0}"></i>`).join('')}</span></button>`;
+        dotsHtml(evs) + '</button>';
     }
     $('#weekRow').innerHTML = html;
     const up = upcoming(3);
@@ -589,6 +682,35 @@
   $('#evDel').addEventListener('click', () => deleteEditor(false));
   $('#evDelOne').addEventListener('click', () => deleteEditor(true));
 
+  /* ---------- Google event details (read-only) ---------- */
+  const gev = $('#gev');
+  let gevEvent = null;
+  function openGoogle(e, k) {
+    gevEvent = e;
+    $('#gevT').textContent = titleOf(e);
+    let when = relDay(k) + ', ' + longDate(k);
+    if (e.allDay) {
+      when += ' · ' + t('allDay');
+      if (e.endDate) when += ' – ' + longDate(e.endDate);
+    } else {
+      when += ' · ' + tfmt(e.start) + (e.end ? ' – ' + tfmt(e.end) : '');
+      if (e.endDate) when += ' (' + longDate(e.endDate) + ')';
+    }
+    $('#gevW').textContent = when;
+    $('#gevCal').innerHTML = `<i style="--c:${e.hex}"></i>${esc(e.cal)}`;
+    $('#gevPlace').textContent = e.place;
+    $('#gevPlace').hidden = !e.place;
+    $('#gevDesc').textContent = e.desc;
+    $('#gevDesc').hidden = !e.desc;
+    const a = $('#gevLink');
+    a.hidden = !e.link;
+    if (e.link) a.href = e.link;
+    if (!gev.open) gev.showModal();
+  }
+  function openEvent(e, k) {
+    if (e.g) openGoogle(e, k); else openEditor(e, k);
+  }
+
   /* ---------- day sheet (small layouts) ---------- */
   const daySheet = $('#day');
   let sheetKey = S.today;
@@ -649,7 +771,24 @@
     syncSettingsForm();
     renderAll();
   }));
-  $('#menuBtn').addEventListener('click', () => { syncSettingsForm(); menu.showModal(); });
+  $('#menuBtn').addEventListener('click', () => { syncSettingsForm(); renderGSettings(); menu.showModal(); });
+  $('#setGcal').addEventListener('change', () => {
+    settings.gcal = $('#setGcal').checked;
+    LS.set('settings', settings);
+    renderGSettings();
+    renderAll();
+  });
+  $('#gCals').addEventListener('change', e => {
+    const box = e.target.closest('input[data-cal]');
+    if (!box) return;
+    settings.gcalHidden = gcal.setCalendar(box.dataset.cal, box.checked);
+    LS.set('settings', settings);
+  });
+  $('#gRefresh').addEventListener('click', () => gcal.refresh());
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-g]');
+    if (b) gcal.retry();
+  });
 
   $('#fsBtn').addEventListener('click', () => {
     const d = document, el = d.documentElement;
@@ -720,7 +859,7 @@
     const found = findEvent(ev.dataset.id);
     if (!found) return;
     if (daySheet.open) daySheet.close();
-    openEditor(found, ev.dataset.k);
+    openEvent(found, ev.dataset.k);
   });
   $('#hideSamples').addEventListener('click', () => {
     const was = hiddenSamples.slice();
@@ -759,7 +898,7 @@
     const chip = e.target.closest('.chip');
     const cell = e.target.closest('.day');
     if (!cell) return;
-    if (chip) { const ev = findEvent(chip.dataset.id); if (ev) { select(cell.dataset.k); openEditor(ev, cell.dataset.k); return; } }
+    if (chip) { const ev = findEvent(chip.dataset.id); if (ev) { select(cell.dataset.k); openEvent(ev, cell.dataset.k); return; } }
     select(cell.dataset.k);
     if (!hasPanel()) openDay(cell.dataset.k);
   });
@@ -804,6 +943,7 @@
       renderAll();
     } else {
       renderToday();
+      renderGNote();
       if (S.layout === 'strip') renderWeek();
     }
   }
@@ -829,6 +969,7 @@
     if (d.draft && isKey(d.draft.key)) openEditor(d.draft.id ? findEvent(d.draft.id) : null, d.draft.key, d.draft.v);
     keepAwake();
     connectCloud();
+    gcal.init();
     if (!(window.claude && window.claude.use)) {
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {

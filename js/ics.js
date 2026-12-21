@@ -62,9 +62,16 @@ window.ICS = (() => {
       if (e && e.time && e.key === s.key && e.time > s.time) ev.end = e.time;
     }
     if (v.DESCRIPTION) ev.notes = unesc(v.DESCRIPTION).trim().slice(0, 500) || undefined;
-    if (v.RRULE) {
+    if (v.RRULE) applyRule(ev, v.RRULE);
+    if (v.EXDATE) ev.ex = v.EXDATE.map(x => when(x)).filter(Boolean).map(x => x.key);
+    return JSON.parse(JSON.stringify(ev));
+  }
+
+  // Apply an RRULE value ("FREQ=WEEKLY;BYDAY=TU,TH;COUNT=6") to an event; rules this calendar can't show are left out.
+  function applyRule(ev, rule) {
+    {
       const r = {};
-      v.RRULE.split(';').forEach(p => { const [k, x] = p.split('='); r[k.toUpperCase()] = x; });
+      String(rule).replace(/^RRULE:/i, '').split(';').forEach(p => { const [k, x] = p.split('='); if (k) r[k.toUpperCase()] = x; });
       const f = FREQ[r.FREQ];
       const complex = (f === 'monthly' || f === 'yearly') && (r.BYDAY || r.BYSETPOS || r.BYMONTHDAY);
       if (f && !complex) {
@@ -87,8 +94,7 @@ window.ICS = (() => {
         }
       }
     }
-    if (v.EXDATE) ev.ex = v.EXDATE.map(x => when(x)).filter(Boolean).map(x => x.key);
-    return JSON.parse(JSON.stringify(ev));
+    return ev;
   }
 
   function build(list) {
@@ -124,5 +130,5 @@ window.ICS = (() => {
     return L.join('\r\n') + '\r\n';
   }
 
-  return { parse, build };
+  return { parse, build, applyRule, when };
 })();

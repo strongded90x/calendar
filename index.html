@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tablet calendar</title>
-<meta name="claude:search" content="A full-screen calendar widget for tablets that reshapes itself to any size: a big red tear-off date tile when small, a week strip when wide and short, a month grid with event chips and a day agenda when large. Tap a day to see its plans, add, edit and repeat events, import or export .ics files, and keep the screen awake as a wall calendar. Also known as a wall planner, desk calendar or month view.">
+<meta name="claude:search" content="A full-screen calendar widget for tablets that reshapes itself to any size: a big red tear-off date tile when small, a week strip when wide and short, a month grid with event chips and a day agenda when large. It shows the viewer's own Google Calendar events alongside events they add, edit and repeat here, imports and exports .ics files, and can keep the screen awake as a wall calendar. Also known as a wall planner, desk calendar or month view.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e5412d">
 <meta name="color-scheme" content="light dark">
@@ -55,6 +55,7 @@
   </section>
 
   <section class="side" aria-label="Agenda">
+    <p id="gWarn" class="note gnote warn" role="status" hidden></p>
     <div class="ag">
       <div id="agHead" class="ag-head"></div>
       <ul id="agList" class="list"></ul>
@@ -62,6 +63,7 @@
     <div class="up">
       <h3 data-t="comingUp">Coming up</h3>
       <ul id="upList" class="list"></ul>
+      <p id="gNote" class="note gnote" role="status" hidden></p>
       <p id="sampleNote" class="note" hidden><span data-t="sample">Sample events, shown until you add your own.</span> <button type="button" id="hideSamples" data-t="hideSamples">Hide them</button></p>
     </div>
   </section>
@@ -153,11 +155,33 @@
       <button type="button" id="icsOut" class="btn" data-t="export">Export .ics</button>
       <input type="file" id="icsIn" accept=".ics,text/calendar" hidden>
     </div>
+    <section id="gSet" class="gset" hidden>
+      <h3 data-t="google">Google Calendar</h3>
+      <label class="switch"><span data-t="gShow">Show Google Calendar</span><input type="checkbox" id="setGcal"><i></i></label>
+      <div id="gCals" class="gcals"></div>
+      <p id="gStatus" class="note gnote"></p>
+      <div class="btns"><button type="button" id="gRefresh" class="btn" data-t="refresh">Refresh</button></div>
+    </section>
     <p id="storeNote" class="note"></p>
   </div>
 </dialog>
 
+<dialog id="gev" class="sheet">
+  <div class="dl">
+    <header>
+      <div><h2 id="gevT"></h2><p id="gevW" class="sub"></p></div>
+      <button type="button" class="icon" data-close data-ta="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </header>
+    <p id="gevCal" class="gcal"></p>
+    <p id="gevPlace" class="gplace"></p>
+    <p id="gevDesc" class="gdesc"></p>
+    <p class="note" data-t="readOnly">From Google Calendar. Change it there.</p>
+    <footer><span class="sp"></span><a id="gevLink" class="btn primary" target="_blank" rel="noopener noreferrer" data-t="openG">Open in Google Calendar</a></footer>
+  </div>
+</dialog>
+
 <script src="js/ics.js"></script>
+<script src="js/gcal.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

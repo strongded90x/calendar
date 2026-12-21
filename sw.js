@@ -1,7 +1,7 @@
 /* Offline support: the app shell is cached on install, fonts as they are used. */
-const CACHE = 'tabcal-v1';
+const CACHE = 'tabcal-v2';
 const SHELL = [
-  './', 'index.html', 'css/app.css', 'js/app.js', 'js/ics.js', 'manifest.webmanifest',
+  './', 'index.html', 'css/app.css', 'js/app.js', 'js/ics.js', 'js/gcal.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 

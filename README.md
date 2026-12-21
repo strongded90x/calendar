@@ -27,6 +27,7 @@ Inside each layout, sizes scale with the box: the big date, the type, and how ma
 - **Wall calendar mode**: *Keep screen awake* (Screen Wake Lock) and *Full screen* in settings, a live clock, and the day rolls over at midnight on its own.
 - **.ics import and export**: open files from Google Calendar, Apple Calendar or Outlook (summary, times, all-day and multi-day events, daily/weekly/monthly/yearly repeats with `INTERVAL`, `BYDAY`, `UNTIL`, `COUNT` and `EXDATE`). Export writes everything back out.
 - **Light and dark** follow the system.
+- **Google Calendar** (when opened as a Claude artifact): your Google events appear next to your own events, each in its calendar's colour. They refresh every few minutes, and you can switch each calendar on or off in settings. They are read-only: tap one to see its details or open it in Google Calendar.
 
 ## Put it on a tablet
 
@@ -57,6 +58,17 @@ Because the layout follows the size of its own box, any iframe size works:
 
 This works in kiosk browsers and dashboard tools (for example a webpage card in a home dashboard). Each iframe gets the layout that fits it: a small square shows the date tile, a wide strip shows the week, and a big panel shows the month.
 
+## Google Calendar
+
+When the page runs as a Claude artifact, it reads Google Calendar through the viewer's own Google Calendar connector on claude.ai. It uses only two read tools, `list_calendars` and `list_events`, and the code is in `js/gcal.js`. Nothing is copied into the page or saved with it: each person who opens it sees their own calendar.
+
+- To set it up, connect **Google Calendar** on claude.ai under **Settings → Connectors**, open the calendar page, and allow the connector when Claude asks.
+- **Live months:** the current and next two months, plus the month on screen. Each person's month refreshes every 5 minutes, other months every 15, and nothing refreshes while the tab is hidden.
+- **Calendars shown:** the ones selected in Google Calendar. You can switch each on or off in ⋯ → Settings.
+- **When something goes wrong** (not connected, needs reconnecting, not allowed), a note at the top of the agenda and a dot on the ⋯ button say what to do. If a refresh fails, the last events stay on screen.
+
+Hosted on its own (GitHub Pages, a local server), the page can't reach a Claude connector, so the Google section stays hidden. To bring Google events into that version, export an .ics file from Google Calendar and import it.
+
 ## Where events are stored
 
 Events are saved in the browser's local storage on that device, and the app asks the browser to keep that storage persistent. Use **Export .ics** to back them up or move them to another device.
@@ -70,6 +82,7 @@ index.html            markup, dialogs, icon sprite
 css/app.css           layouts, theme, components
 js/app.js             rendering, layout picking, events, recurrence, sync, gestures
 js/ics.js             .ics reader and writer
+js/gcal.js            Google Calendar through the viewer's Claude connector (read-only)
 sw.js                 offline cache
 manifest.webmanifest  install metadata
 icons/                app icons (SVG source plus PNG sizes)

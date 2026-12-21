@@ -377,9 +377,10 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--red); outli
 .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; cursor: pointer; position: relative; }
 dialog .switch > span { margin: 0; font-size: 16px; color: var(--ink); font-weight: 500; }
 .switch input { position: absolute; opacity: 0; pointer-events: none; }
-.switch i { flex: none; width: 50px; height: 30px; border-radius: 15px; background: var(--faint); position: relative; transition: background .2s; }
-.switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .2s; }
+.switch > i { flex: none; width: 50px; height: 30px; border-radius: 15px; background: var(--faint); position: relative; transition: background .2s; }
+.switch > i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .2s; }
 .switch input:checked + i { background: var(--red); }
+.switch > span > i { display: inline-block; }
 .switch input:checked + i::after { transform: translateX(20px); }
 .switch input:focus-visible + i { outline: 2px solid var(--red); outline-offset: 2px; }
 
@@ -410,6 +411,25 @@ footer .sp { flex: 1; }
 .mgrid button.on { background: var(--red); color: #fff; }
 #mp header { justify-content: space-between; }
 #mpYear { font-variant-numeric: tabular-nums; }
+
+/* ---------- Google Calendar ---------- */
+.gnote { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.gnote.warn span { color: var(--ink); }
+.gnote button { min-height: 32px; }
+#gWarn { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--bg); }
+#menuBtn { position: relative; }
+#menuBtn.alert::after { content: ""; position: absolute; top: 9px; right: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 2px var(--bg); }
+.gset { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 14px; }
+.gset h3 { margin: 0; font-size: 13px; color: var(--mute); font-weight: 600; }
+.gset .note { margin: 4px 0 2px; }
+.gcals { display: flex; flex-direction: column; }
+.gcals .switch { min-height: 40px; }
+dialog .switch.gc > span { display: flex; align-items: center; gap: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.switch.gc > span i, .gcal i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.gcal { display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 600; }
+.gplace { margin: 0; }
+.gdesc { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--mute); max-height: 40vh; overflow: auto; }
+a.btn { text-decoration: none; }
 
 /* ---------- toast ---------- */
 .toast {
